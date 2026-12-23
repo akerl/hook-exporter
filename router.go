@@ -27,6 +27,7 @@ func metricAuth(req events.Request) (events.Response, error) {
 		return events.Reject("no auth token")
 	}
 
+	//revive:disable-next-line:add-constant
 	token := auth[7:]
 	if subtle.ConstantTimeCompare([]byte(token), []byte(c.AuthToken)) != 1 {
 		return events.Reject("bad auth token")
@@ -83,6 +84,7 @@ func indexHandler(_ events.Request) (events.Response, error) {
 	}
 
 	return events.Response{
+		//revive:disable-next-line:add-constant
 		StatusCode: 200,
 		Body:       allMetrics.String(),
 		Headers:    map[string]string{"Content-Type": "text/plain"},

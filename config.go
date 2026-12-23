@@ -21,6 +21,7 @@ func loadConfig() error {
 	cf.OnError = func(_ *s3.ConfigFile, err error) {
 		fmt.Println(err)
 	}
+	//revive:disable-next-line:add-constant
 	cf.Autoreload(60)
 
 	return nil
