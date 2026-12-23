@@ -1,3 +1,4 @@
+// hook-exporter captures webhooks as Prometheus metrics
 package main
 
 import (

@@ -11,7 +11,7 @@ import (
 
 	"github.com/akerl/go-lambda/apigw/events"
 	"github.com/akerl/metrics/metrics"
-	awsConfig "github.com/aws/aws-sdk-go-v2/config"
+	awsconfig "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 )
 
@@ -92,7 +92,7 @@ func indexHandler(_ events.Request) (events.Response, error) {
 }
 
 func getClient() (*s3.Client, error) {
-	cfg, err := awsConfig.LoadDefaultConfig(context.TODO())
+	cfg, err := awsconfig.LoadDefaultConfig(context.TODO())
 	if err != nil {
 		return nil, err
 	}
